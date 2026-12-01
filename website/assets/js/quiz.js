@@ -17,7 +17,7 @@
     if (!Q || !Q.id || !Q.questions || !Q.questions.length || bad >= 0) { root.innerHTML = `<div class="alert alert-danger">This quiz file has a data error${bad >= 0 ? " in question " + (bad + 1) : ""}. Check <code>quiz/data/${esc(Q && Q.id || "")}.js</code>.</div>`; return false; }
     return true;
   }
-  const prep = (q) => ({ q: q.q, explain: q.explain || "", fixed: !!q.fixed, need: answers(q).length, multi: answers(q).length > 1, opts: shuffleOpts(q) });
+  const prep = (q) => ({ q: q.q, code: q.code || "", explain: q.explain || "", fixed: !!q.fixed, need: answers(q).length, multi: answers(q).length > 1, opts: shuffleOpts(q) });
   let shuffleOn = true;
   function shuffleOpts(q) { const o = q.options.map((t, i) => ({ t, ok: answers(q).includes(i) })); return shuffleOn && !q.fixed ? shuffle(o) : o; }
 
@@ -62,14 +62,14 @@
     }
     const lastQ = S.i === S.items.length - 1;
     const hint = it.multi ? `Choose ${it.need}. The result appears after your ${it.need === 2 ? "second" : it.need + "th"} choice.` : `Choose one. The result appears as soon as you pick. Keys 1-${it.opts.length} also work.`;
-    root.innerHTML = head(bar()) + `<div class="qcard"><h2 class="qtext">${rich(it.q)}</h2>${S.checked ? "" : `<p class="qhint">${hint}</p>`}<ul class="opts">${opts}</ul>${fb}
+    root.innerHTML = head(bar()) + `<div class="qcard"><h2 class="qtext">${rich(it.q)}</h2>${it.code ? `<pre class="qcode"><code>${esc(it.code)}</code></pre>` : ""}${S.checked ? "" : `<p class="qhint">${hint}</p>`}<ul class="opts">${opts}</ul>${fb}
       <div class="qactions"><a class="btn btn-outline-secondary" href="" data-a="quit">Quit</a><span class="spacer"></span>${S.checked ? `<button class="btn btn-primary" data-a="next" id="main-act">${lastQ ? "See results" : "Next question"}</button>` : ""}</div></div>`;
   }
   function renderCard() {
     const it = S.items[S.i], n = S.items.length;
     const ans = it.opts.filter((o) => o.ok).map((o) => `<li>${rich(o.t)}</li>`).join("");
     root.innerHTML = head(`<div class="progress qbar" role="progressbar" aria-label="Card progress" aria-valuenow="${S.i + 1}" aria-valuemin="1" aria-valuemax="${n}"><div class="progress-bar" style="width:${((S.i + 1) / n) * 100}%"></div></div><div class="qmeta"><span>Card ${S.i + 1} of ${n}</span></div>`) +
-      `<div class="qcard flip"><h2 class="qtext">${rich(it.q)}</h2>${S.shown ? `<ul class="review" style="margin:0"><li><strong>${it.multi ? "Answers" : "Answer"}</strong><ul>${ans}</ul>${it.explain ? `<p class="why">${rich(it.explain)}</p>` : ""}</li></ul>` : ""}
+      `<div class="qcard flip"><h2 class="qtext">${rich(it.q)}</h2>${it.code ? `<pre class="qcode"><code>${esc(it.code)}</code></pre>` : ""}${S.shown ? `<ul class="review" style="margin:0"><li><strong>${it.multi ? "Answers" : "Answer"}</strong><ul>${ans}</ul>${it.explain ? `<p class="why">${rich(it.explain)}</p>` : ""}</li></ul>` : ""}
       <div class="qactions"><a class="btn btn-outline-secondary" href="" data-a="quit">Back</a><span class="spacer"></span><button class="btn btn-outline-secondary" data-a="prev" ${S.i ? "" : "disabled"}>Previous</button>${S.shown ? `<button class="btn btn-primary" data-a="cnext" id="main-act">${S.i === n - 1 ? "Finish" : "Next card"}</button>` : `<button class="btn btn-primary" data-a="reveal" id="main-act">Show answer</button>`}</div></div>`;
   }
   function nextLink() {
@@ -102,7 +102,7 @@
     else if (a === "reveal") { S.shown = true; render(); }
     else if (a === "cnext") { if (S.i === S.items.length - 1) { S = null; } else { S.i++; S.shown = false; } render(); }
     else if (a === "prev") { S.i--; S.shown = false; render(); }
-    else if (a === "retry") { const keep = S.log.filter((x) => !x.ok).map((x) => x.item); const qs = keep.map((it) => ({ q: it.q, explain: it.explain, options: it.opts.map((o) => o.t), answer: it.opts.map((o, k) => (o.ok ? k : -1)).filter((k) => k >= 0), fixed: it.fixed })); begin(qs, "quiz"); }
+    else if (a === "retry") { const keep = S.log.filter((x) => !x.ok).map((x) => x.item); const qs = keep.map((it) => ({ q: it.q, explain: it.explain, code: it.code, options: it.opts.map((o) => o.t), answer: it.opts.map((o, k) => (o.ok ? k : -1)).filter((k) => k >= 0), fixed: it.fixed })); begin(qs, "quiz"); }
     else if (a === "restart") begin(Q.questions, "quiz");
     else if (a === "quit") { S = null; render(); }
   }

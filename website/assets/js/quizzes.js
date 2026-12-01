@@ -1,9 +1,17 @@
-/* Quiz registry. To add a quiz: create quiz/<id>-quiz.html + quiz/data/<id>.js, then add one entry here. */
+/* Quiz registry. To add a quiz: create quiz/<id>.html + data/quizzes/<id>.js, then add one entry here. */
 const QUIZZES = [
   { id: "introduction", chapter: "01", title: "Intro to IaC and first deployment", href: "quiz/introduction.html",
     desc: "IaC concepts, declarative vs imperative, providers, state basics and your first init, plan and apply." },
   { id: "workflow", chapter: "02", title: "Terraform workflow and resource management", href: "quiz/workflow.html",
-    desc: "The core workflow, fmt and validate, saved plans, dependencies, for_each vs count and lifecycle rules." }
+    desc: "The core workflow, fmt and validate, saved plans, dependencies, for_each vs count and lifecycle rules." },
+  { id: "variables-modules", chapter: "03", title: "Variables, outputs and modules", href: "quiz/variables-modules.html",
+    desc: "Variable types, value sources and precedence, validation, outputs, and root vs child modules." },
+  { id: "providers-versions", chapter: "04", title: "Providers, versions and logging", href: "quiz/providers-versions.html",
+    desc: "Provider sources and aliases, version constraints, the lock file, init -upgrade and TF_LOG." },
+  { id: "configuration-hcp", chapter: "05", title: "Configuration and HCP Terraform", href: "quiz/configuration-hcp.html",
+    desc: "count vs for_each, lifecycle, custom conditions, sensitive values, functions and HCP Terraform workspaces." },
+  { id: "state-backends", chapter: "06", title: "State, backends and maintenance", href: "quiz/state-backends.html",
+    desc: "State and locking, backends, drift, refresh-only, import, moved blocks and state commands." }
 ];
 const QUIZ_META = {}; // id -> question count, filled by loadQuizMeta
 function quizResultsAll() { try { const r = JSON.parse(localStorage.getItem("tf004-quiz-results") || "{}"); return r && typeof r === "object" ? r : {}; } catch (e) { return {}; } }

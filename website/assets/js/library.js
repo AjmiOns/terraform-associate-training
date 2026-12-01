@@ -11,10 +11,22 @@ const CHAPTERS = [
     desc: "The write, plan, apply workflow, core CLI commands, reading a plan, resource vs data, and dependencies.",
     notes: { file: "course/02-workflow-terraform.pdf", pages: 9 },
     sheet: { file: "cheatsheets/chapter02-cheatsheet.pdf", pages: 3 } },
-  { n: "03", title: "Variables, outputs and modules", 
+  { n: "03", title: "Variables, outputs and modules", quiz: "variables-modules",
     desc: "Inputs, outputs, complex types, where values come from, and organizing code into root and child modules.",
     notes: { file: "course/03-variables-outputs-modules.pdf", pages: 8 },
-    sheet: { file: "cheatsheets/chapter03-cheatsheet.pdf", pages: 3 } }
+    sheet: { file: "cheatsheets/chapter03-cheatsheet.pdf", pages: 3 } },
+  { n: "04", title: "Providers, versions and detailed logging", quiz: "providers-versions",
+    desc: "Provider sources and aliases, version constraints, the dependency lock file, init -upgrade and TF_LOG.",
+    notes: { file: "course/04-providers-versions-logging.pdf", pages: 7 },
+    sheet: { file: "cheatsheets/chapter04-cheatsheet.pdf", pages: 3 } },
+  { n: "05", title: "Terraform configuration and HCP Terraform", quiz: "configuration-hcp",
+    desc: "count and for_each, lifecycle, custom conditions, sensitive values, functions, and HCP Terraform workspaces.",
+    notes: { file: "course/05-configuration-hcp-terraform.pdf", pages: 9 },
+    sheet: { file: "cheatsheets/chapter05-cheatsheet.pdf", pages: 4 } },
+  { n: "06", title: "State, backends and infrastructure maintenance", quiz: "state-backends",
+    desc: "How State works, locking, backends, drift, refresh-only, import and the state commands.",
+    notes: { file: "course/06-state-backends-maintenance.pdf", pages: 6 },
+    sheet: { file: "cheatsheets/chapter06-cheatsheet.pdf", pages: 3 } }
 ];
 const EXTRAS = [
   { title: "40-hour study roadmap", desc: "The three-week plan this tracker is built on: 20 study sessions and one flex day.", file: "Terraform_Associate_004_Study_Roadmap.pdf", pages: 7 }

@@ -53,3 +53,6 @@
 .flip { display: grid; align-content: center; gap: 12px; min-height: 180px; }
 .start-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .toggle { margin-top: 14px; color: var(--muted); font-size: 14px; }
+
+.qcode { margin: 10px 0 14px; padding: 12px 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--track); font: 13.5px/1.6 var(--font-mono); }
+.qcode code { padding: 0; background: none; font-size: inherit; }
