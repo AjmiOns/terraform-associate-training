@@ -2,6 +2,8 @@
 
 Study notes, quizzes and hands-on labs while preparing for the HashiCorp Terraform Associate certification, alongside my university IaC course.
 
+**Live site:** https://terraform-associate-training.vercel.app/
+
 ## Structure
 
 | Folder | Content |
@@ -15,12 +17,12 @@ Study notes, quizzes and hands-on labs while preparing for the HashiCorp Terrafo
 
 | # | Chapter | Notes | Quiz | Lab | Done |
 |---|---|---|---|---|---|
-| 01 | Intro to IaC and first deployment | ✅ | [Take Quiz](https://ajmions.github.io/terraform-associate-training/quiz/introduction.html) | ✅ | ✅ |
-| 02 | Terraform workflow and resource management | ✅ | [Take Quiz](https://ajmions.github.io/terraform-associate-training/quiz/workflow.html) | ⬜ | ⬜ |
-| 03 | Variables, outputs and modules | ✅ | [Take Quiz](https://ajmions.github.io/terraform-associate-training/quiz/variables-modules.html) | ⬜ | ⬜ |
-| 04 | Providers, versions and detailed logging | ✅ | [Take Quiz](https://ajmions.github.io/terraform-associate-training/quiz/providers-versions.html) | ⬜ | ⬜ |
-| 05 | Terraform configuration and HCP Terraform | ✅ | [Take Quiz](https://ajmions.github.io/terraform-associate-training/quiz/configuration-hcp.html) | ⬜ | ⬜ |
-| 06 | State, backends and infrastructure maintenance | ✅ | [Take Quiz](https://ajmions.github.io/terraform-associate-training/quiz/state-backends.html) | ⬜ | ⬜ |
+| 01 | Intro to IaC and first deployment | ✅ | [Take Quiz](https://terraform-associate-training.vercel.app/quiz/introduction.html) | ✅ | ✅ |
+| 02 | Terraform workflow and resource management | ✅ | [Take Quiz](https://terraform-associate-training.vercel.app/quiz/workflow.html) | ⬜ | ⬜ |
+| 03 | Variables, outputs and modules | ✅ | [Take Quiz](https://terraform-associate-training.vercel.app/quiz/variables-modules.html) | ⬜ | ⬜ |
+| 04 | Providers, versions and detailed logging | ✅ | [Take Quiz](https://terraform-associate-training.vercel.app/quiz/providers-versions.html) | ⬜ | ⬜ |
+| 05 | Terraform configuration and HCP Terraform | ✅ | [Take Quiz](https://terraform-associate-training.vercel.app/quiz/configuration-hcp.html) | ⬜ | ⬜ |
+| 06 | State, backends and infrastructure maintenance | ✅ | [Take Quiz](https://terraform-associate-training.vercel.app/quiz/state-backends.html) | ⬜ | ⬜ |
 | 07 | *To be added* | ⬜ | ⬜ | ⬜ | ⬜ |
 
 ## Rules
